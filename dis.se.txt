@@ -1,0 +1,45 @@
+// lib/main.dart
+import 'package:flutter/material.dart';
+import 'pages/home_page.dart'; // Лента
+import 'pages/chat_page.dart'; // Чаты
+import 'pages/calls_page.dart'; // Звонки
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: BottomNavPage(),
+    );
+  }
+}
+
+class BottomNavPage extends StatefulWidget {
+  @override
+  _BottomNavPageState createState() => _BottomNavPageState();
+}
+
+class _BottomNavPageState extends State<BottomNavPage> {
+  int _index = 0;
+  final pages = [
+    HomePage(),   // Лента
+    ChatPage(),   // Чаты
+    CallsPage(),  // Звонки
+  ];
+
+  @override
+  Widget build(context) {
+    return Scaffold(
+      body: pages[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        items: [
+          BottomNavigationBarItem(label: 'Лента', icon: Icon(Icons.feed)),
+          BottomNavigationBarItem(label: 'Чаты', icon: Icon(Icons.chat)),
+          BottomNavigationBarItem(label: 'Звонки', icon: Icon(Icons.phone)),
+        ],
+        currentIndex: _index,
+      ),
+    );
+  }
+}
